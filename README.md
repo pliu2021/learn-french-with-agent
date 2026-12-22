@@ -1,6 +1,8 @@
-# 我的法语练习
+# learn-french-with-agent
 
-在 Codex 的 FR 项目里说「今天有 20 分钟」就可以开始。也可以说「只有耳机，不方便说话」「继续上次」「今天练法国同事开会」「暂停，记一下」「看看最近进展」。时间是上限，随时可以结束。空闲日多练几轮，忙的时候直接跳过。
+## 我的法语练习
+
+在 Codex 的 learn-french-with-agent 项目里说「今天有 20 分钟」就可以开始。也可以说「只有耳机，不方便说话」「继续上次」「今天练法国同事开会」「暂停，记一下」「看看最近进展」。时间是上限，随时可以结束。空闲日多练几轮，忙的时候直接跳过。
 
 ## 先试 6 次
 
@@ -21,7 +23,7 @@
 
 > J’ai un niveau B2. Joue mon interlocuteur dans la situation indiquée. Parle en français de France, à débit naturel. Pose une seule question à la fois et attends ma réponse. Après trois échanges, donne-moi deux corrections utiles, puis fais-moi reformuler. Termine par un bref bilan à copier dans mon carnet, avec mes formulations et tes corrections.
 
-把反馈贴回 FR，说「记录这次语音练习」。外部对话不会自动同步。本地文件保存学习记录，发给模型的内容会由相应服务处理。工作场景用虚构信息。
+把反馈贴回本项目，说「记录这次语音练习」。外部对话不会自动同步。本地文件保存学习记录，发给模型的内容会由相应服务处理。工作场景用虚构信息。
 
 ## 本地文件
 
@@ -38,14 +40,14 @@
 
 微软在线法国法语神经语音，客户端为第三方 edge-tts 7.4.2。已在 Intel Mac 上配置独立的 Python 3.11 环境 .online，依赖本机 ffmpeg、ffprobe。没有常驻服务。旧版音频仅留作对比。
 
-- 在 FR 目录运行 `bash synthesize.sh --edge 001` 只检查缓存，不联网。
+- 在项目根目录运行 `bash synthesize.sh --edge 001` 只检查缓存，不联网。
 - 新课准备好 lessons/002/script.txt 后，用 `bash synthesize.sh --edge 002 --online`。默认 Yvette 女声，男声加 `--voice Yves`。原文或音色变化会生成新目录。只发送虚构法语课文给微软，避免把私人材料写入课文。
 - 常速和减速 18% 各合成一次，保留服务原始 MP3。生成目录含配套 SRT、逐句 WAV 和参数 info.json。字幕为服务提供的时间点，切句前后留约 90 毫秒，逐句边界可能有少量相邻语音。
 - 网络或服务不可用时可继续使用本地缓存。不会换成系统语音。字幕文本校验不能替代人工试听。
 
 ## Voxtral 对比试听（可选，需 Mistral API 订阅权限）
 
-在 FR 目录运行 `.online/bin/python voxtral.py 001` 仅检查本地缓存。指定 `--online` 时，缓存未命中会向 Mistral 发送本课原文，可能计费。读取 MISTRAL_API_KEY 或终端隐藏输入，不将密钥保存到文件。遇到 HTTP 402 时先检查密钥所属工作区的 API 订阅，不自动重试。模型 voxtral-mini-tts-3-1，音色 voice_3137，表现力 4。仅生成常速 MP3，不能套用微软版的时间轴。
+在项目根目录运行 `.online/bin/python voxtral.py 001` 仅检查本地缓存。指定 `--online` 时，缓存未命中会向 Mistral 发送本课原文，可能计费。读取 MISTRAL_API_KEY 或终端隐藏输入，不将密钥保存到文件。遇到 HTTP 402 时先检查密钥所属工作区的 API 订阅，不自动重试。模型 voxtral-mini-tts-3-1，音色 voice_3137，表现力 4。仅生成常速 MP3，不能套用微软版的时间轴。
 
 ## 微软语音的 creative 预设
 
@@ -57,16 +59,16 @@
 
 1. 个人账户在模型页接受条款，将 config.json、tokenizer.json、tokenizer.model、default-voice.safetensors、model.q8.gguf 下载到 Mac 下载文件夹。
 2. 打开「安装法语语音.command」，校验文件并复制进 voices/phonon-40m-fr。保留 Downloads 中的原文件，无需令牌。
-3. 后续在 FR 目录执行 `.phonon/bin/python phonon_fr.py 001`，替换末尾课号即可。只加载本地 Q8 模型，4 线程，使用轮换音色。24 kHz WAV 保存在课程目录中，原文不变时复用缓存。与微软版时间轴独立。
+3. 后续在项目根目录执行 `.phonon/bin/python phonon_fr.py 001`，替换末尾课号即可。只加载本地 Q8 模型，4 线程，使用轮换音色。24 kHz WAV 保存在课程目录中，原文不变时复用缓存。与微软版时间轴独立。
 
 [本地音色试听](samples/index.html) · [Gradium 官方音色库](https://huggingface.co/gradium/phonon-voices)
 
 15 个法语音色已存放在 voices/fr，按试听编号或名字选择，例如 `.phonon/bin/python phonon_fr.py 001 --voice 10` 或 `.phonon/bin/python phonon_fr.py 001 --voice Augustin`。不指定时自动轮换，指定时不消耗轮次。使用 `.phonon/bin/python samples_fr.py` 可重新生成全部短样本。
 
-## 私有备份与恢复
+## 公开同步与恢复
 
 每次 Codex 课程结束或暂停保存时按 AGENTS.md 执行 `bash sync-course.sh`，提交学习日志、复习表、lessons 和音色轮换记录，推送后核对远端 main。离线时保留本地提交，联网后再次执行可补推。不在后台监控文件。
 
-仓库含 [Gradium Phonon 法语模型](https://huggingface.co/gradium/phonon-40m-fr)、[Gradium 音色](https://huggingface.co/gradium/phonon-voices) 和 [Piper Siwis](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium) 历史文件。仅作个人学习私有备份，保留各自许可和访问限制，请勿公开仓库。
+仓库含 [Gradium Phonon 法语模型](https://huggingface.co/gradium/phonon-40m-fr)、[Gradium 音色](https://huggingface.co/gradium/phonon-voices) 和 [Piper Siwis](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium) 历史文件。详见 [第三方许可](THIRD_PARTY.md)。学习日志和课后同步的文件均公开可见，请勿写入私人信息。
 
 在另一台已授权的电脑克隆后，运行 `uv venv --python 3.11 .phonon` 和 `uv pip install --python .phonon/bin/python ptts==0.10.0 numpy==2.4.6`，再运行 `bash synthesize.sh 001`。可选微软版需另建 .online 环境并安装 edge-tts==7.4.2 和 FFmpeg。
