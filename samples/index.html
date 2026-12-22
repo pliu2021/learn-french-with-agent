@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voix françaises · 法语音色试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:36px 5%;max-width:970px;background:#faf8f2;color:#182f2b;font:16px/1.5 system-ui}small{letter-spacing:3px;color:#496b61;font-weight:650}h1{font:normal clamp(38px,7vw,72px)/1.1 Georgia;margin:18px 0}blockquote{font:21px/1.5 Georgia;margin:20px 0 26px;max-width:760px}section{position:sticky;top:0;background:#183c34;color:white;padding:15px 20px;border-radius:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}strong{font:24px Georgia;min-width:105px}audio{flex:1;min-width:190px;height:40px}label{cursor:pointer}input{accent-color:#e89963}main{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}h2{grid-column:1/-1;font-size:15px;letter-spacing:2px;margin:18px 0 0}button{background:white;border:1px solid #d6ded9;color:inherit;padding:15px 12px;display:flex;align-items:center;gap:12px;border-radius:10px;font:21px Georgia;cursor:pointer}button:hover{border-color:#347863}button[aria-pressed=true]{background:#d7ebdf;border-color:#246447}b{font:12px monospace;color:#557369}i{font:14px system-ui;margin-left:auto}footer{margin-top:22px;font-size:13px;color:#557369}@media(max-width:640px){main{grid-template-columns:repeat(2,1fr)}button{font-size:17px;gap:6px;padding:12px 8px}audio{order:3;flex-basis:100%}section{justify-content:space-between}}
+</style>
+<small>GRADIUM / PHONON 40M FR</small>
+<h1>Voix françaises</h1>
+<blockquote lang="fr">Salut ! Tu sais quoi ? J’ai enfin trouvé un petit café près de la gare. On s’y retrouve demain vers dix heures et demie ? Si tu préfères, on peut aussi y aller samedi.</blockquote>
+<section><strong id="name">Noémie</strong><audio controls src="01.wav"></audio><label><input id="next" type="checkbox" checked> 顺序连播</label></section>
+<main></main><footer>点击名字从头试听 · 09 Hélène 为第一课默认音色 · 本地合成 / 24 kHz</footer>
+<script>
+const names=['Noémie','Coralie','Tiphaine','Maëlys','Orianne','Solène','Ninon','Lilou','Hélène','Augustin','Arnaud','Jules','Baptiste','Lucien','Marius']
+const main=document.querySelector('main'),player=document.querySelector('audio'),buttons=[]
+let current=0
+function play(i){
+ current=i
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ document.querySelector('#name').textContent=names[i]
+ player.src=String(i+1).padStart(2,'0')+'.wav'
+ player.play().catch(()=>{})
+}
+names.forEach((name,i)=>{
+ if(i===0||i===9)main.insertAdjacentHTML('beforeend','<h2>'+(i?'男声 / 06':'女声 / 09')+'</h2>')
+ const b=document.createElement('button')
+ b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+name+'<i>▶</i>'
+ b.setAttribute('aria-pressed',i===0)
+ b.onclick=()=>play(i)
+ main.append(b)
+ buttons.push(b)
+})
+player.onended=()=>{if(document.querySelector('#next').checked&&current<14)play(current+1)}
+</script></html>

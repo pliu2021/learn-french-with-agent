@@ -1,0 +1,80 @@
+{
+  "revision": "6eb682034a8b7ddf8b0cc14664975b93f1bcb403",
+  "voices": [
+    {
+      "name": "Noémie",
+      "id": "FXxJ9mANRq6BCTX5",
+      "sha256": "9f575447f6908727214c2a855e0e33a7c316e9360a0d8b66c6ccaa8f6e15dade"
+    },
+    {
+      "name": "Coralie",
+      "id": "ZeSg853xFACESHHI",
+      "sha256": "21dd67c10f307aa48e1187f48159bb3d41b07d0cd17a3e6366efd508e6fe83a6"
+    },
+    {
+      "name": "Tiphaine",
+      "id": "0fvH6XAKvA748v2v",
+      "sha256": "5646677e9cf4a517e8cc316f94a34e18fa987e224925d916d6fe13396579b95b"
+    },
+    {
+      "name": "Maëlys",
+      "id": "s048cR1l2Jmu4k3B",
+      "sha256": "f7b80c03210e3fd736de6596586305e9b7eb0e615047dd1cbb1b58fc3f92985f"
+    },
+    {
+      "name": "Orianne",
+      "id": "TUk4X11S6UytB3G6",
+      "sha256": "cae40431c178258727313c8c4f7c037645ece7fc2f4287644cc7a7138ca4e90c"
+    },
+    {
+      "name": "Solène",
+      "id": "YhIHaAfQ0cQPDV9R",
+      "sha256": "fbed904e1c25c3410db4adc28b8e27686c9fd9d61353a02a23bcd1a6da054280"
+    },
+    {
+      "name": "Ninon",
+      "id": "qtPlUYAZ4EJDuWMm",
+      "sha256": "250af13c97fdc3519ccde9c8d5e1ae1953f8ad365fc7d736aa5eae2ad2e14473"
+    },
+    {
+      "name": "Lilou",
+      "id": "4iKxBtHBRzr1YOph",
+      "sha256": "c93483af64a9dd990e42264d2b6bb68909fcdff66873945acf7701e501d6e849"
+    },
+    {
+      "name": "Hélène",
+      "id": "Vvakv7iWZCUrBooR",
+      "sha256": "a8c97074fdb4044fc8da2873bdccd8b2a64beeedab859d241d5fc11c0c400aad"
+    },
+    {
+      "name": "Augustin",
+      "id": "Tek4tJXiX6_yvXq7",
+      "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+    },
+    {
+      "name": "Arnaud",
+      "id": "aXMVwiUhITMrwPzd",
+      "sha256": "22421f1fbb25d325eabc351500fed2e92c53b54facc4bc97ba3bc6cc6e75e42c"
+    },
+    {
+      "name": "Jules",
+      "id": "YKeBw3OV1RgpdhLh",
+      "sha256": "16c1df0d46be869159d4a40c81b888eaa8dbc494045e57b24d293384149f008e"
+    },
+    {
+      "name": "Baptiste",
+      "id": "rqqeErpASHVQXHDd",
+      "sha256": "cce882370d25a3c4d29cb226af218a44274674805e7091447d27d3ad61bb25b3"
+    },
+    {
+      "name": "Lucien",
+      "id": "LIv4NaG8ay4Mhqtd",
+      "sha256": "4f7f904c976c0b493e9d42654dc81d4f9e686b986fbb3a7d511a7dcc41c7dea6"
+    },
+    {
+      "name": "Marius",
+      "id": "biuhvu17TxVKOcyy",
+      "sha256": "a859356200a33faf75c591d24fc0fbb998aa66b53c2120f392ef6305d824ec9d"
+    }
+  ]
+}

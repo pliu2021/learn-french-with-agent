@@ -1,0 +1,12 @@
+{
+  "voice": "fr-FR-YvetteNeural",
+  "rate": [
+    "+0%",
+    "-18%"
+  ],
+  "seconds": [
+    42.696,
+    52.056
+  ],
+  "segments": 10
+}

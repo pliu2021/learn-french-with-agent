@@ -1,0 +1,14 @@
+{
+  "voice": "fr-FR-YvetteNeural",
+  "rate": [
+    "+6%",
+    "-13%"
+  ],
+  "pitch": "+5Hz",
+  "style": "creative",
+  "seconds": [
+    40.944,
+    49.92
+  ],
+  "segments": 11
+}

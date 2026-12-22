@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:02,717
+Salut, c’est Léa.
+
+2
+00:00:02,667 --> 00:00:07,057
+Je te laisse un message au sujet de la visite de demain.
+
+3
+00:00:07,057 --> 00:00:11,371
+Je viens d’avoir le responsable du site au téléphone.
+
+4
+00:00:11,371 --> 00:00:22,347
+Il pensait pouvoir nous accueillir dès neuf heures, mais finalement, le temps que les techniciens finissent leur intervention, on ne pourra pas entrer avant dix heures et demie.
+
+5
+00:00:22,347 --> 00:00:27,637
+Du coup, je me suis dit que ça ne valait pas le coup de partir aussi tôt.
+
+6
+00:00:27,637 --> 00:00:34,009
+On se retrouve à dix heures devant la gare, côté parking, comme la dernière fois ?
+
+7
+00:00:34,009 --> 00:00:39,298
+Au fait, pour les badges, pas la peine de renvoyer les photos.
+
+8
+00:00:39,298 --> 00:00:44,801
+En revanche, il me manque toujours le nom de la personne qui t’accompagne.
+
+9
+00:00:44,801 --> 00:00:50,198
+Si tu pouvais me l’envoyer avant midi aujourd’hui, ça m’arrangerait.
+
+10
+00:00:50,198 --> 00:00:52,006
+À plus !
+

@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+.online/
+.phonon/
+__pycache__/
+*.pyc
+.env*
+*.key
+*.pem
+*.lock
+*.tmp
+*.log
+.cache/
+tmp*/
